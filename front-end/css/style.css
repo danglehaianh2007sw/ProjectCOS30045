@@ -1,0 +1,467 @@
+/* ==========================================================================
+   1. ROOT VARIABLES & RED/WHITE COLOR PALETTE
+   ========================================================================== */
+:root {
+  --red-dark: #8b151b;
+  --red-primary: #b91c1c;
+  --red-mid: #dc2626;
+  --red-soft-strip: #f5c6c6;
+  --red-soft-tint: #fff5f5;
+
+  --bg-page: #fdf8f8;
+  --bg-card: #ffffff;
+  --text-dark: #2b0d10;
+  --text-muted: #5c4346;
+  --border-red: #f1c8c8;
+
+  --radius-card: 18px;
+  --radius-pill: 26px;
+  --shadow-card: 0 4px 14px rgba(139, 21, 27, 0.08);
+}
+
+/* ==========================================================================
+   2. BASE RESET & PAGE CONTAINER
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-dark);
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ==========================================================================
+   3. TOP RED HEADER BANNER
+   ========================================================================== */
+.med-banner {
+  background: linear-gradient(135deg, var(--red-dark) 0%, var(--red-primary) 100%);
+  color: #ffffff;
+  padding: 18px 0;
+  border-bottom: 3px solid #fca5a5;
+}
+
+.banner-inner {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 24px;
+}
+
+/* Bigger White Background Card for the Logo */
+.banner-brand {
+  display: flex;
+  align-items: center;
+}
+
+.logo-white-box {
+  background-color: #ffffff;
+  border-radius: 14px;
+  padding: 8px 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+.brand-logo {
+  height: 112px;
+  width: auto;
+  max-width: 260px;
+  object-fit: contain;
+  display: block;
+}
+
+/* Center Title Block */
+.banner-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.brand-kicker {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #fecaca;
+}
+
+.banner-title-group h1 {
+  margin: 0;
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1.15;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dept-sub {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #fff1f2;
+}
+
+.info-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid #ffffff;
+  background: transparent;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: help;
+}
+
+/* Right Year Badge */
+.banner-year-badge {
+  text-align: right;
+  border-left: 1px solid rgba(255, 255, 255, 0.28);
+  padding-left: 20px;
+}
+
+.year-caption {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: #fecaca;
+}
+
+.banner-year-badge strong {
+  font-size: 1.65rem;
+  font-weight: 800;
+}
+
+/* ==========================================================================
+   4. PILL NAVIGATION TABS
+   ========================================================================== */
+.pill-nav-bar {
+  background-color: #ffffff;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-red);
+}
+
+.pill-nav-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.pill-tab {
+  text-decoration: none;
+  padding: 7px 26px;
+  border-radius: 999px;
+  border: 1.5px solid var(--red-primary);
+  background-color: #ffffff;
+  color: var(--red-primary);
+  font-size: 0.88rem;
+  font-weight: 700;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.pill-tab:hover,
+.pill-tab.active {
+  background-color: var(--red-primary);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   5. SOFT RED HORIZONTAL FILTER STRIP
+   ========================================================================== */
+.red-filter-strip {
+  background-color: var(--red-soft-strip);
+  padding: 12px 0 14px;
+  border-bottom: 1px solid #e5a9a9;
+}
+
+.filter-strip-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1fr 1.4fr 0.8fr 0.9fr 1.4fr auto;
+  gap: 10px;
+  align-items: end;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.filter-field label {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: var(--red-dark);
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.filter-field select {
+  padding: 6px 10px;
+  border: 1px solid #d99b9b;
+  border-radius: 5px;
+  background-color: #ffffff;
+  color: var(--text-dark);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.mini-info {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid var(--red-dark);
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--red-dark);
+  cursor: help;
+}
+
+.reset-pill {
+  padding: 7px 16px;
+  border: 1px solid var(--red-dark);
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: var(--red-dark);
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.reset-pill:hover {
+  background-color: var(--red-dark);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   6. MAIN DASHBOARD GRID & CHART CARDS
+   ========================================================================== */
+.main-dashboard {
+  padding-top: 20px;
+  padding-bottom: 36px;
+}
+
+/* 3-Column Layout: [Left Charts] [Center KPI Pills] [Right Charts] */
+.bento-dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 195px 1fr;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.bento-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* White Card with Red Top Border */
+.dash-card {
+  background-color: var(--bg-card);
+  border-radius: var(--radius-card);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--border-red);
+  border-top: 4px solid var(--red-primary);
+}
+
+.dash-card-header h2 {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--red-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+}
+
+/* Empty D3 Chart Canvas Slot */
+.chart-canvas {
+  margin-top: 12px;
+  min-height: 245px;
+  border: 1px dashed #e3b2b2;
+  border-radius: 10px;
+  background-color: var(--red-soft-tint);
+}
+
+/* ==========================================================================
+   7. CENTER RED KPI PILL CARDS
+   ========================================================================== */
+.bento-center-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 18px;
+}
+
+.kpi-pill-card {
+  background: linear-gradient(160deg, var(--red-primary) 0%, var(--red-dark) 100%);
+  color: #ffffff;
+  border-radius: var(--radius-pill);
+  padding: 24px 16px;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 225px;
+}
+
+.kpi-pill-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.3;
+}
+
+.kpi-pill-sub {
+  font-size: 0.8rem;
+  color: #fecaca;
+  margin-top: 4px;
+}
+
+.kpi-pill-number {
+  font-size: 2.15rem;
+  font-weight: 800;
+  margin: 14px 0 0;
+}
+
+/* ==========================================================================
+   8. SECONDARY CHART ROW (STATES & FIRST NATIONS)
+   ========================================================================== */
+.secondary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-top: 18px;
+}
+
+/* ==========================================================================
+   9. GLOSSARY & DATASET DEFINITIONS SECTION
+   ========================================================================== */
+.glossary-section {
+  margin-top: 22px;
+}
+
+.glossary-head {
+  border-bottom: 1px solid var(--border-red);
+  padding-bottom: 10px;
+  margin-bottom: 16px;
+}
+
+.glossary-head h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--red-dark);
+}
+
+.glossary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 0;
+}
+
+.glossary-item {
+  background-color: var(--red-soft-tint);
+  border: 1px solid var(--border-red);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.glossary-item dt {
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: var(--red-dark);
+  margin-bottom: 5px;
+}
+
+.glossary-item dd {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   10. D3 INTERACTIVE TOOLTIP & FOOTER
+   ========================================================================== */
+.d3-tooltip {
+  position: absolute;
+  pointer-events: none;
+  background-color: var(--red-dark);
+  color: #ffffff;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  z-index: 100;
+}
+
+.med-footer {
+  background-color: var(--red-dark);
+  color: #fff1f2;
+  padding: 16px 0;
+  font-size: 0.84rem;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   11. RESPONSIVE BREAKPOINTS (MOBILE / TABLET)
+   ========================================================================== */
+@media (max-width: 1100px) {
+  .banner-inner,
+  .filter-strip-grid,
+  .bento-dashboard-grid,
+  .secondary-grid,
+  .glossary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-logo {
+    height: 92px;
+  }
+
+  .banner-year-badge {
+    text-align: left;
+    border-left: none;
+    padding-left: 0;
+  }
+
+  .kpi-pill-card {
+    min-height: auto;
+  }
+}
