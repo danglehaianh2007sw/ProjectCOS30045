@@ -71,12 +71,17 @@ const { state, totalHospitalisations } = useDashboardState()
       <div class="dash-card glossary-card">
         <div class="glossary-head"><h2>GLOSSARY &amp; DATASET DEFINITIONS</h2></div>
         <dl class="glossary-grid">
-          <div class="glossary-item"><dt>Hospitalised Injury</dt><dd>An injury resulting from a road crash that led to hospital admission and inpatient care.</dd></div>
-          <div class="glossary-item"><dt>Bed Days</dt><dd>Total inpatient days spent in hospital, reflecting length of stay and treatment demand.</dd></div>
-          <div class="glossary-item"><dt>ABS Remoteness Area</dt><dd>Geographic grouping across Major Cities, Regional, and Remote areas.</dd></div>
-          <div class="glossary-item"><dt>Road User Type</dt><dd>Role of the injured person, such as car driver, car passenger, motorcyclist, pedal cyclist, or pedestrian.</dd></div>
-          <div class="glossary-item"><dt>Counterparty</dt><dd>Other vehicle, object, or event involved in the crash (such as another vehicle, fixed object, or non-collision).</dd></div>
-          <div class="glossary-item"><dt>30-Day Death Exclusion</dt><dd>Subset tables exclude cases involving in-hospital deaths within 30 days of admission.</dd></div>
+          <div class="glossary-item"><dt>Data Source</dt><dd>National hospital separations data were sourced from the Australian Institute of Health and Welfare (AIHW)
+National Hospital Morbidity Database via link: <a href="https://www.bitre.gov.au/publications/ongoing/hospitalised-injury" target="_blank">https://www.bitre.gov.au/publications/ongoing/hospitalised-injury</a></dd></div>
+          <div class="glossary-item"><dt>Hospitalised Injury</dt><dd>An injury resulting from a road crash that led to hospital admission, excluding cases where the individual died in the hospital within 30 days of admission.</dd></div>
+          <div class="glossary-item"><dt>Geographic Focus</dt><dd>The geographical scope of the analysis, including different regions and areas in Australia.</dd></div>
+          <div class="glossary-item"><dt>Data Inconsistencies</dt><dd>From calendar year 2012, Victoria's data is not directly comparable with previous years due to a
+break in the series. Victoria changed case inclusion criteria to exclude cases cared for solely in Emergency
+Departments from 1 July 2012.<br /><br />
+A similar change in NSW occurred from June 2017. The emergency department admission policy was
+changed for New South Wales hospitals in 2017.</dd></div>
+          <div class="glossary-item"><dt>Road user and Counterparty</dt><dd>Road user type refers to the injured person at the time of injury, Counterparty refers to the vehicle or object contributed to the injury event.</dd></div>
+          <div class="glossary-item"><dt>Filtering Criteria</dt><dd>The dataset is filtered by various criteria, including geographic location, time period, and injury severity. Some specific records may be excluded because of confidentiality concerns or missing data.</dd></div>
         </dl>
       </div>
     </section>

@@ -1,3 +1,5 @@
+
+import 'd3-transition'
 import * as d3 from 'd3'
 
 export default class Barchart {
@@ -5,6 +7,7 @@ export default class Barchart {
     if (!Array.isArray(data) || data.length === 0) {
       throw new TypeError('Barchart: data must be a non-empty array.')
     }
+
     this.svg = svg
     this.data = data
     this.xAxis = xAxis
@@ -25,27 +28,49 @@ export default class Barchart {
   setFillColor(color) { this.fillColor = color }
   setHoverColor(color) { this.hoverColor = color }
 
+  // Format large numbers using k and M
+  formatValue(value) {
+    if (Math.abs(value) >= 1000000) {
+      return `${(value / 1000000).toFixed(2).replace(/\.?0+$/, '')}M`
+    }
+
+    if (Math.abs(value) >= 1000) {
+      return `${(value / 1000).toFixed(2).replace(/\.?0+$/, '')}k`
+    }
+
+    return d3.format(',')(value)
+  }
+
   render() {
     const { width, height } = this.getSize()
     const margins = this.getMargins()
     const plotWidth = width - margins.left - margins.right
     const plotHeight = height - margins.top - margins.bottom
+
     const chart = this.svg.append('g')
       .attr('class', 'bar-chart')
       .attr('transform', `translate(${margins.left},${margins.top})`)
+
     const categories = this.data.map((item) => item[this.xAxis])
     const values = this.data.map((item) => item[this.yAxis])
     const tooltip = this.getTooltip()
 
     if (this.direction === 'horizontal') {
-      this.renderHorizontal(chart, tooltip, categories, values, plotWidth, plotHeight, margins)
+      this.renderHorizontal(
+        chart, tooltip, categories, values,
+        plotWidth, plotHeight, margins
+      )
     } else {
-      this.renderVertical(chart, tooltip, categories, values, plotWidth, plotHeight)
+      this.renderVertical(
+        chart, tooltip, categories, values,
+        plotWidth, plotHeight
+      )
     }
   }
 
   getSize() {
     const viewBox = this.svg.node().viewBox.baseVal
+
     return {
       width: viewBox.width || 640,
       height: viewBox.height || 300,
@@ -72,17 +97,24 @@ export default class Barchart {
       .domain(categories)
       .range([0, plotHeight])
       .padding(0.18)
+
     const x = d3.scaleLinear()
       .domain([0, d3.max(values) || 1])
       .nice()
       .range([0, plotWidth])
 
-    const categoryAxis = chart.append('g').call(d3.axisLeft(y))
+    const categoryAxis = chart.append('g')
+      .call(d3.axisLeft(y))
+
     this.wrapAxisLabels(categoryAxis.selectAll('.tick text'), margins.left - 18)
+
     chart.append('g')
       .attr('class', 'x-axis')
       .attr('transform', `translate(0,${plotHeight})`)
-      .call(d3.axisBottom(x))
+      .call(
+        d3.axisBottom(x)
+          .tickFormat((value) => this.formatValue(value))
+      )
 
     chart.selectAll('rect')
       .data(this.data, (item) => item[this.xAxis])
@@ -111,6 +143,7 @@ export default class Barchart {
       .domain(categories)
       .range([0, plotWidth])
       .padding(0.2)
+
     const y = d3.scaleLinear()
       .domain([0, d3.max(values) || 1])
       .nice()
@@ -120,10 +153,18 @@ export default class Barchart {
       .attr('class', 'x-axis')
       .attr('transform', `translate(0,${plotHeight})`)
       .call(d3.axisBottom(x))
-    this.wrapAxisLabels(categoryAxis.selectAll('.tick text'), Math.max(64, x.bandwidth() + 12))
+
+    this.wrapAxisLabels(
+      categoryAxis.selectAll('.tick text'),
+      Math.max(64, x.bandwidth() + 12)
+    )
+
     chart.append('g')
       .attr('class', 'y-axis')
-      .call(d3.axisLeft(y))
+      .call(
+        d3.axisLeft(y)
+          .tickFormat((value) => this.formatValue(value))
+      )
 
     chart.selectAll('rect')
       .data(this.data, (item) => item[this.xAxis])
@@ -147,6 +188,7 @@ export default class Barchart {
       .attr('x', plotWidth / 2)
       .attr('y', plotHeight + 58)
       .text(this.xLabel)
+
     chart.append('text')
       .attr('class', 'y-axis-label')
       .attr('text-anchor', 'middle')
@@ -161,18 +203,25 @@ export default class Barchart {
       const x = label.attr('x') || 0
       const y = label.attr('y') || 0
       const lineHeight = 1.1
+
       let lines = []
       let currentLine = []
-      let span = label.text(null).append('tspan').attr('x', x).attr('y', y)
+
+      let span = label.text(null)
+        .append('tspan')
+        .attr('x', x)
+        .attr('y', y)
 
       words.forEach((word) => {
         currentLine.push(word)
         span.text(currentLine.join(' '))
+
         if (span.node().getComputedTextLength() > width && currentLine.length > 1) {
           currentLine.pop()
           span.text(currentLine.join(' '))
           lines.push(currentLine.join(' '))
           currentLine = [word]
+
           span = label.append('tspan')
             .attr('x', x)
             .attr('y', y)
@@ -180,15 +229,19 @@ export default class Barchart {
             .text(word)
         }
       })
+
       if (currentLine.length) lines.push(currentLine.join(' '))
+
       label.attr('dy', `${-((lines.length - 1) * lineHeight) / 2}em`)
     })
   }
 
   showTooltip(event, item, tooltip) {
     d3.select(event.currentTarget).attr('fill', this.hoverColor)
+
     tooltip.style('opacity', 1)
       .text(`${item[this.xAxis]}: ${d3.format(',')(item[this.yAxis])}`)
+
     this.moveTooltip(event, tooltip)
   }
 
